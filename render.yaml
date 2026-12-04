@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: cpp-transport-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npx prisma generate --schema server/prisma/schema.prisma && npm run build --workspace server
+    startCommand: npx prisma migrate deploy --schema server/prisma/schema.prisma && npm run start --workspace server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: PARSE_APP_ID
+        sync: false
+      - key: PARSE_MASTER_KEY
+        sync: false
+      - key: PARSE_API_KEY_REST
+        sync: false
+      - key: PARSE_QA
+        value: "yes"
+      - key: PARSE_URL_QA
+        sync: false
