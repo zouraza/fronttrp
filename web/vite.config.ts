@@ -8,6 +8,7 @@ export default defineConfig({
     host: "0.0.0.0",
     port: Number(process.env.PORT) || 5180,
     strictPort: true,
+    allowedHosts: ["fronttrp.onrender.com"],
     proxy: { "/api": "http://localhost:4000" },
   },
 });
