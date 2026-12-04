@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, KeyRound, Play } from "lucide-react";
-import { api, post, put } from "../../api";
+import { API_ORIGIN, api, post, put } from "../../api";
 import { Modal, Pager, QueryState } from "../../components/ui";
 import { isoDay } from "../planning/types";
 import { ar, couleurStatut, dateHeure, MODES, nb, TYPE_TIERS, type Appel, type ModePaiement, type Synthese, type Tiers, type TypeTiers } from "./types";
@@ -381,7 +381,7 @@ export function Console() {
     setBusy(true);
     const t = performance.now();
     try {
-      const r = await fetch(`/api/public/v1/${url()}`, { headers: { "X-API-Key": cle.trim() }, credentials: "omit" });
+      const r = await fetch(`${API_ORIGIN}/api/public/v1/${url()}`, { headers: { "X-API-Key": cle.trim() }, credentials: "include" });
       const body = await r.text();
       let pretty = body;
       try { pretty = JSON.stringify(JSON.parse(body), null, 2); } catch { /* texte brut */ }
