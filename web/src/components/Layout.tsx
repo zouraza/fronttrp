@@ -104,6 +104,7 @@ const NAV: NavItem[] = [
     children: [
       { to: "/espace/planning-prestation", label: "Planning de prestation", icon: CalendarRange },
       { to: "/planning-equipe", label: "Planning de l'équipe", icon: CalendarDays },
+      { to: "/planning-equipes", label: "Listes des equipes", icon: Users },
     ],
   },
   {
@@ -195,6 +196,7 @@ const NAV: NavItem[] = [
     children: [
       { to: "/planning", label: "Planning trajet", icon: CalendarDays },
       { to: "/planning-equipe", label: "Planning équipe", icon: Users },
+      { to: "/planning-equipes", label: "Listes des equipes", icon: Users },
       { to: "/planning/modeles", label: "Modèles de planning", icon: CalendarRange },
       { to: "/modeles-vehicules", label: "Modèles de véhicules", icon: Bus },
     ],

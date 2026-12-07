@@ -18,6 +18,7 @@ export function DayPanel({ day, lignes, ligneId, activite = "", onClose }: { day
   const deps = useQuery({ queryKey: ["planning", "day", day, activite], queryFn: () => api<Departure[]>(`planning/day?date=${day}${activite ? `&activite=${activite}` : ""}`) });
   const avail = useQuery({ queryKey: ["planning", "available", day], queryFn: () => api<Available>(`planning/available?date=${day}`) });
   const [err, setErr] = useState("");
+  const [success, setSuccess] = useState("");
   const [adding, setAdding] = useState(false);
   const [gerer, setGerer] = useState<string | null>(null);
 
@@ -27,9 +28,10 @@ export function DayPanel({ day, lignes, ligneId, activite = "", onClose }: { day
       put(`planning/departures/${id}`, body),
     onSuccess: () => {
       setErr("");
+      setSuccess("Véhicule/chauffeur affecté avec succès.");
       refresh();
     },
-    onError: (e) => setErr((e as Error).message),
+    onError: (e) => { setSuccess(""); setErr((e as Error).message); },
   });
 
   const list = (deps.data ?? []).filter((d) => !ligneId || d.ligne.id === ligneId);
@@ -47,6 +49,7 @@ export function DayPanel({ day, lignes, ligneId, activite = "", onClose }: { day
         </button>
       </div>
       {err && <p role="alert" className="mx-4 mt-3 rounded-lg bg-brand-soft px-3 py-2 text-sm text-brand-dark">{err}</p>}
+      {success && <p role="status" className="mx-4 mt-3 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">{success}</p>}
       <QueryState isLoading={deps.isLoading} error={deps.error} onRetry={() => deps.refetch()} empty={list.length === 0} emptyText="Aucun départ prévu ce jour.">
         <ul className="divide-y divide-neutral-100">
           {list.map((d) => {

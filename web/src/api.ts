@@ -4,12 +4,11 @@ export class ApiError extends Error {
   }
 }
 
-export const API_ORIGIN = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "";
-
 export async function api<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API_ORIGIN}/api/${path}`, {
-    ...init,
+  const apiOrigin = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "";
+  const res = await fetch(`${apiOrigin}/api/${path}`, {
     credentials: "include",
+    ...init,
     headers: { "Content-Type": "application/json", ...(init.headers ?? {}) },
   });
   const body = await res.json().catch(() => ({ error: `Le serveur n'est pas disponible (HTTP ${res.status}).` }));

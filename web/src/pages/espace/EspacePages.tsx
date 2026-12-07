@@ -501,7 +501,7 @@ function ListeMembres({ type, estPartenaire }: { type: string; estPartenaire: bo
         </div>
         <p className="w-full text-xs text-neutral-500">{Object.entries(c).map(([t, n]) => `${n} ${typeLib(t).toLowerCase()}${n > 1 ? "s" : ""}`).join(" · ")}</p>
       </div>
-      <QueryState isLoading={q.isLoading} error={q.error} onRetry={() => q.refetch()} empty={q.data?.lignes.length === 0} emptyText={statut === "NOUVEAUX" ? "Aucun nouveau membre ce mois-ci." : "Aucun membre."}>
+      <QueryState isLoading={q.isLoading} error={q.error} onRetry={() => q.refetch()} empty={q.data?.lignes.length === 0} emptyText={statut === "NOUVEAUX" ? "Aucun nouveau membre ce mois-ci." : type === "COOPERATIVE" && !estPartenaire ? "Aucune coopérative rattachée à votre organisation." : "Aucun membre."}>
         <div className="overflow-x-auto">
           <table className="table-base">
             <thead><tr><th>{type === "COOPERATIVE" ? "Coopérative" : "Membre"}</th><th>Type</th>{type !== "COOPERATIVE" && <th>Coopérative</th>}<th>{estPartenaire ? "Offre souscrite" : "Détail"}</th><th>{estPartenaire ? "Inscrit le" : "Depuis le"}</th>{estPartenaire && <th>Fin</th>}<th>Statut</th></tr></thead>

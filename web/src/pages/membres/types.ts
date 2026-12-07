@@ -88,6 +88,14 @@ export const CONFIG: Record<TypeMembre, { titre: string; singulier: string; titu
 /** Types de contrat proposés pour le personnel. */
 export const CONTRATS = ["CDI", "CDD", "Stage", "Prestataire", "Journalier"];
 
+export const FONCTIONS_PERSONNEL: [string, string][] = [
+  ["DIRECTION", "Direction"], ["ADMINISTRATION", "Administration"], ["CAISSE", "Caisse"], ["GUICHET", "Guichet"],
+  ["ACCUEIL", "Accueil / orientation"], ["LOGISTIQUE", "Logistique"], ["MAINTENANCE", "Agent de maintenance"],
+  ["PARKING", "Parking"], ["SECURITE", "Sécurité"], ["NETTOYAGE", "Nettoyage"], ["BAGAGES", "Bagages"],
+  ["REGULATION", "Régulation"], ["CONTROLE", "Contrôle"], ["INFORMATIQUE", "Informatique"],
+  ["COMMUNICATION", "Communication"], ["COMPTABILITE", "Comptabilité"], ["RESSOURCES_HUMAINES", "Ressources humaines"], ["AUTRE", "Autre"],
+];
+
 export const FONCTION_LABEL: Record<string, string> = {
   PROPRIETAIRE: "Propriétaire",
   CHAUFFEUR: "Chauffeur",
@@ -97,6 +105,23 @@ export const FONCTION_LABEL: Record<string, string> = {
   BAGAGISTE: "Bagagiste",
   REVENDEUR_PANERA: "Revendeur Panera",
   AUTRE: "Autre",
+  DIRECTION: "Direction",
+  ADMINISTRATION: "Administration",
+  CAISSE: "Caisse",
+  GUICHET: "Guichet",
+  ACCUEIL: "Accueil / orientation",
+  LOGISTIQUE: "Logistique",
+  MAINTENANCE: "Agent de maintenance",
+  PARKING: "Parking",
+  SECURITE: "Sécurité",
+  NETTOYAGE: "Nettoyage",
+  BAGAGES: "Bagages",
+  REGULATION: "Régulation",
+  CONTROLE: "Contrôle",
+  INFORMATIQUE: "Informatique",
+  COMMUNICATION: "Communication",
+  COMPTABILITE: "Comptabilité",
+  RESSOURCES_HUMAINES: "Ressources humaines",
 };
 
 export const STATUT_LABEL: Record<string, [string, string]> = {

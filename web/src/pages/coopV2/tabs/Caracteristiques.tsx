@@ -11,6 +11,12 @@ import { useAuth } from "../../../auth";
 
 const TYPES = Object.keys(TYPE_LIGNE) as LigneType[];
 
+const dateIso = (value: unknown) => {
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object" && "iso" in value && typeof (value as { iso?: unknown }).iso === "string") return (value as { iso: string }).iso;
+  return "";
+};
+
 export function OngletCaracteristiques({ p, qs }: { p: ProfilV2; qs: string }) {
   const canEdit = useCoopEditable();
   const { user } = useAuth();
@@ -22,7 +28,7 @@ export function OngletCaracteristiques({ p, qs }: { p: ProfilV2; qs: string }) {
     nif: p.nif ?? "",
     stat: p.stat ?? "",
     numeroAgrement: p.numeroAgrement ?? "",
-    dateCreation: p.dateCreation?.slice(0, 10) ?? "",
+    dateCreation: dateIso(p.dateCreation).slice(0, 10),
     responsableNom: p.responsableNom ?? "",
     responsableTelephone: p.responsableTelephone ?? "",
     typesLignes: p.typesLignes,
@@ -49,7 +55,7 @@ export function OngletCaracteristiques({ p, qs }: { p: ProfilV2; qs: string }) {
               <Field label="N° d'agrément">{p.numeroAgrement}</Field>
               <Field label="NIF">{p.nif}</Field>
               <Field label="STAT">{p.stat}</Field>
-              <Field label="Date de création">{p.dateCreation ? fmtDate(p.dateCreation) : null}</Field>
+              <Field label="Date de création">{dateIso(p.dateCreation) ? fmtDate(dateIso(p.dateCreation)) : null}</Field>
               <Field label="Responsable">{p.responsableNom ? `${p.responsableNom}${p.responsableTelephone ? ` · ${p.responsableTelephone}` : ""}` : null}</Field>
             </dl>
           ) : (

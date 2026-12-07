@@ -4,7 +4,7 @@ import { LienQuitusDemande } from "../departs/DepartsPages";
 import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, CircleDot, FileText, Lock, Paperclip, Search, Send } from "lucide-react";
-import { API_ORIGIN, api, ApiError, post, put } from "../../api";
+import { api, ApiError, post, put } from "../../api";
 import { useAuth } from "../../auth";
 import { Badge, Modal, QueryState, useDebounced, TexteLong } from "../../components/ui";
 import { isoDay } from "../planning/types";
@@ -15,7 +15,7 @@ import {
 
 /** Envoi multipart (POST ou PUT). */
 export async function envoyer<T>(method: "POST" | "PUT", path: string, form: FormData): Promise<T> {
-  const res = await fetch(`${API_ORIGIN}/api/${path}`, { method, credentials: "include", body: form });
+  const res = await fetch(`/api/${path}`, { method, credentials: "include", body: form });
   const body = await res.json().catch(() => ({ error: `Le serveur n'est pas disponible (HTTP ${res.status}).` }));
   if (!res.ok) throw new ApiError(res.status, body.error ?? "Une erreur est survenue.");
   return body as T;

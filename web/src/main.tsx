@@ -1,4 +1,5 @@
 import { EquipePage } from "./pages/equipe/EquipePage";
+import { EquipeListesPage } from "./pages/equipe/EquipeListesPage";
 import { ManifestesPage, ManifestePage, QuitusListePage, QuitusPage, VersementsPage } from "./pages/departs/DepartsPages";
 import { ManifestePublic, QuitusPublic } from "./pages/departs/Documents";
 import { ModelesVehiculesPage } from "./pages/planning/ModelesVehiculesPage";
@@ -130,6 +131,7 @@ function App() {
         <Route path="/planning-menu" element={<Navigate to="/planning" replace />} />
         <Route path="/modeles-vehicules" element={<ModelesVehiculesPage />} />
         <Route path="/planning-equipe" element={<EquipePage />} />
+        <Route path="/planning-equipes" element={<EquipeListesPage />} />
         <Route path="/reservations" element={<ReservationsPage />} />
         <Route path="/departs" element={<Navigate to="/departs/manifestes" replace />} />
         <Route path="/departs/manifestes" element={<ManifestesPage />} />

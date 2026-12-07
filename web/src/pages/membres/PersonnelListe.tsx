@@ -23,6 +23,7 @@ export function PersonnelListe() {
   const recherche = useDebounced(texte);
   const [equipe, setEquipe] = useState("");
   const tous = useQuery({ queryKey: ["membres", "personnel", "", ""], queryFn: () => api<Ligne[]>("membres/personnel") });
+  const equipesCreees = useQuery({ queryKey: ["equipe", "modeles", "personnel-form"], queryFn: () => api<{ nom: string }[]>("equipe/modeles") });
   const q = useQuery({
     queryKey: ["membres", "personnel", recherche, equipe],
     queryFn: () => api<Ligne[]>(`membres/personnel?${new URLSearchParams({ ...(recherche ? { search: recherche } : {}), ...(equipe ? { fonction: equipe } : {}) })}`),
@@ -33,6 +34,7 @@ export function PersonnelListe() {
     for (const p of tous.data ?? []) m.set(p.equipe ?? "", (m.get(p.equipe ?? "") ?? 0) + 1);
     return [...m.entries()].sort(([a], [b]) => (a ? a.localeCompare(b, "fr") : 1));
   }, [tous.data]);
+  const equipesDisponibles = useMemo(() => [...new Set([...(equipesCreees.data ?? []).map((e) => e.nom), ...equipes.map(([e]) => e).filter(Boolean)])].sort((a, b) => a.localeCompare(b, "fr")), [equipesCreees.data, equipes]);
   const groupes = useMemo(() => {
     const m = new Map<string, Ligne[]>();
     for (const p of q.data ?? []) m.set(p.equipe ?? "Sans équipe", [...(m.get(p.equipe ?? "Sans équipe") ?? []), p]);
@@ -93,7 +95,7 @@ export function PersonnelListe() {
       </QueryState>
       {ajout && (
         <Modal title="Ajouter une personne" onClose={() => setAjout(false)}>
-          <MembreForm type="personnel" equipes={equipes.map(([e]) => e).filter(Boolean)} onDone={(id) => { qc.invalidateQueries({ queryKey: ["membres"] }); qc.invalidateQueries({ queryKey: ["equipe"] }); navigate(`/membres/personnel/${id}`); }} />
+          <MembreForm type="personnel" equipes={equipesDisponibles} onDone={(id) => { qc.invalidateQueries({ queryKey: ["membres"] }); qc.invalidateQueries({ queryKey: ["equipe"] }); navigate(`/membres/personnel/${id}`); }} />
         </Modal>
       )}
       {badger && <BadgerModal onClose={() => setBadger(false)} />}

@@ -3,7 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { api } from "../../api";
 import { PaiementFields, paiementPayload, type MoyenPaiement } from "../../components/Paiement";
 import type { Arret } from "../reseau/types";
-import { CONFIG, CONTRATS, type MembreFiche, type TypeMembre } from "./types";
+import { CONFIG, CONTRATS, FONCTIONS_PERSONNEL, type MembreFiche, type TypeMembre } from "./types";
 
 const d10 = (value?: string | { iso?: string } | null) => {
   const s = typeof value === "object" ? value?.iso : value;
@@ -17,7 +17,7 @@ export function MembreForm({ type, membre, onDone, equipes = [] }: { type: TypeM
   const [f, setF] = useState<Record<string, string>>({
     nom: membre?.nom ?? "",
     prenom: membre?.prenom ?? "",
-    fonction: membre?.fonction ?? cfg.fonctions[0]?.[0] ?? "",
+    fonction: membre?.fonction ?? (perso ? FONCTIONS_PERSONNEL[0][0] : cfg.fonctions[0]?.[0] ?? ""),
     telephone: membre?.telephone ?? "",
     email: membre?.email ?? "",
     cin: membre?.cin ?? "",
@@ -78,9 +78,23 @@ export function MembreForm({ type, membre, onDone, equipes = [] }: { type: TypeM
             </select>
           </label>
         )}
-        {perso && input("fonction", "Fonction *", { required: true, placeholder: "Caissier, agent de parking…" })}
-        {perso && input("equipe", "Équipe", { list: "membre-equipes", placeholder: "Sécurité civile, ménage…" })}
-        {perso && <datalist id="membre-equipes">{equipes.map((e) => <option key={e} value={e} />)}</datalist>}
+        {perso && (
+          <label className="block">
+            <span className="label">Fonction *</span>
+            <select className="input" required value={f.fonction} onChange={set("fonction")}>
+              {FONCTIONS_PERSONNEL.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            </select>
+          </label>
+        )}
+        {perso && (
+          <label className="block">
+            <span className="label">Équipe</span>
+            <select className="input" value={f.equipe} onChange={set("equipe")}>
+              <option value="">Sans équipe</option>
+              {equipes.map((e) => <option key={e} value={e}>{e}</option>)}
+            </select>
+          </label>
+        )}
         {perso && input("matricule", "Matricule")}
         {input("telephone", "Téléphone", { type: "tel" })}
         {type !== "chauffeurs" && input("email", "Email", { type: "email" })}
