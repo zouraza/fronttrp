@@ -8,8 +8,7 @@
     "dev:server": "npm run dev --workspace server",
     "dev:web": "npm run dev --workspace web",
     "migrate:parse": "npm run migrate:parse --workspace server",
-    "prisma:generate": "prisma generate --schema server/prisma/schema.prisma",
-    "build": "npm run prisma:generate && npm run build --workspaces",
+    "build": "npm run build",
     "start": "npm run start --workspace server",
     "test": "npm test"
   }
