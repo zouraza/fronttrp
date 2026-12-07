@@ -10,6 +10,7 @@
     "migrate:parse": "npm run migrate:parse --workspace server",
     "prisma:generate": "prisma generate --schema server/prisma/schema.prisma",
     "build": "npm run prisma:generate && npm run build --workspaces",
+    "start": "npm run start --workspace server",
     "test": "npm test"
   }
 }
