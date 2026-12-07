@@ -1,4 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import cookieParser from "cookie-parser";
 import { ZodError } from "zod";
 import { Prisma } from "@prisma/client";
@@ -38,6 +40,8 @@ import multer from "multer";
 
 export function createApp() {
   const app = express();
+  const serverDir = path.dirname(fileURLToPath(import.meta.url));
+  const webDist = path.resolve(serverDir, "../../web/dist");
   app.disable("x-powered-by");
   const origins = (process.env.WEB_ORIGIN ?? "http://localhost:5180").split(",").map((value) => value.trim()).filter(Boolean);
   app.use((req, res, next) => {
@@ -54,6 +58,11 @@ export function createApp() {
   app.use(express.json({ limit: "1mb" }));
   app.use(cookieParser());
   app.use(readSession);
+
+  // En production, the API and the React application are served by the same
+  // Render service. Static assets are handled here; the SPA fallback is added
+  // after the API routes so that /api/* keeps its JSON 404 responses.
+  app.use(express.static(webDist));
 
   // Rapport Parse sans restriction de rôle ni middleware d’un autre routeur.
   app.get("/api/rapport-cooperative", rapportJson);
@@ -94,6 +103,13 @@ export function createApp() {
   app.use("/api", rapportsRouter);
 
   app.use("/api", (_req, res) => res.status(404).json({ error: "Ressource introuvable." }));
+
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    res.sendFile(path.join(webDist, "index.html"), (error) => {
+      if (error) next();
+    });
+  });
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
